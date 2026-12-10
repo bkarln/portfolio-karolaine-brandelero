@@ -272,7 +272,7 @@
             <a href="#catalogo" data-scroll class="btn-primary rounded-full px-7 min-h-[52px] inline-flex items-center gap-2 font-semibold text-[15px]">
               Entrar no catálogo 3D ↓
             </a>
-            <a href="#experiencia" data-scroll class="btn-ghost rounded-full px-7 min-h-[52px] inline-flex items-center font-semibold text-[15px]">Minha trajetória</a>
+            <a href="#carreira" data-tablink="trajetoria" class="btn-ghost rounded-full px-7 min-h-[52px] inline-flex items-center font-semibold text-[15px]">Minha trajetória</a>
           </div>
 
           <dl data-hero class="mt-16 grid grid-cols-3 max-w-lg gap-6 border-t border-black/10 pt-7">
@@ -391,13 +391,15 @@
             <span class="sec-index">02 / CARREIRA POR DENTRO — NAVEGUE PELAS ABAS</span>
             <span class="flex-1 h-px bg-black/[0.06]"></span>
           </div>
-          <h2 id="carreira-title" data-reveal class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-3xl">Uma carreira, <span class="grad-text">três camadas</span> para explorar</h2>
-          <p data-reveal class="mt-4 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">Troque de aba e viaje por dentro da minha trajetória: onde estudei, em quais produtos trabalhei e as certificações que comprovam cada etapa.</p>
+          <h2 id="carreira-title" data-reveal class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-3xl">Uma carreira, <span class="grad-text">cinco camadas</span> para explorar</h2>
+          <p data-reveal class="mt-4 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">Troque de aba e viaje por dentro da minha trajetória: os produtos e as empresas, as certificações, a formação, os capítulos da minha história e as ferramentas com que construo.</p>
 
           <div class="flex gap-3 mt-10 overflow-x-auto pb-2 -mx-5 px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Abas da carreira" data-reveal>
             <button class="tab-btn" role="tab" id="tab-produtos" aria-selected="true" aria-controls="panel-produtos" data-tab="produtos">Produtos &amp; empresas</button>
             <button class="tab-btn" role="tab" id="tab-certificacoes" aria-selected="false" aria-controls="panel-certificacoes" data-tab="certificacoes">Certificações · 21</button>
             <button class="tab-btn" role="tab" id="tab-formacao" aria-selected="false" aria-controls="panel-formacao" data-tab="formacao">Formação</button>
+            <button class="tab-btn" role="tab" id="tab-trajetoria" aria-selected="false" aria-controls="panel-trajetoria" data-tab="trajetoria">Trajetória</button>
+            <button class="tab-btn" role="tab" id="tab-ferramentas" aria-selected="false" aria-controls="panel-ferramentas" data-tab="ferramentas">Ferramentas</button>
           </div>
 
           <!-- FORMAÇÃO -->
@@ -502,92 +504,10 @@
             <a href="https://www.linkedin.com/in/karolaine-brandelero/details/certifications/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] font-mono text-sm text-pulse hover:text-ink transition-colors mb-6">Ver todas no LinkedIn ↗</a>
             <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
-
-        </div>
-      </section>
-
-      <!-- ================= STACK ================= -->
-      <section id="stack" class="relative py-28 sm:py-36 bg-panel/40 border-y border-black/[0.06] overflow-hidden" aria-labelledby="stack-title">
-        <div class="glow-orb w-[460px] h-[460px] top-10 -right-52" style="background: rgba(70,217,255,.07);"></div>
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
-          <div class="flex items-baseline gap-4 mb-12" data-reveal>
-            <span class="sec-index">03 / STACK</span>
-            <span class="flex-1 h-px bg-black/[0.06]"></span>
-          </div>
-
-          <h2 id="stack-title" data-reveal class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-2xl">
-            As ferramentas com que <span class="grad-text">construo</span>
-          </h2>
-          <p data-reveal class="mt-5 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">
-            Da camada de dados à interface: a mesma pessoa que desenha a arquitetura é a que sobe o pipeline de IA e publica o front-end.
-          </p>
-
-          <div class="mt-14 grid md:grid-cols-2 gap-x-14 gap-y-12">
-            <div data-reveal>
-              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
-                <span class="w-2 h-2 rounded-full bg-iris" aria-hidden="true"></span> IA &amp; Dados
-              </h3>
-              <p class="text-sm text-mute mt-2 mb-5">O coração do meu trabalho: modelos, recuperação e dados em escala.</p>
-              <div class="flex flex-wrap gap-2.5">
-                <span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">RAG</span>
-                <span class="chip">Amazon Bedrock</span><span class="chip">Qdrant · banco vetorial</span>
-                <span class="chip">Pipelines agênticas</span><span class="chip">NLP</span><span class="chip">Speech-to-Text</span>
-                <span class="chip">Amazon Athena</span><span class="chip">Amazon Redshift</span>
-              </div>
-            </div>
-
-            <div data-reveal>
-              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
-                <span class="w-2 h-2 rounded-full bg-pulse" aria-hidden="true"></span> Arquitetura &amp; Cloud
-              </h3>
-              <p class="text-sm text-mute mt-2 mb-5">Sistemas desenhados para crescer sem virar um monólito de novo.</p>
-              <div class="flex flex-wrap gap-2.5">
-                <span class="chip">AWS</span><span class="chip">ECS</span><span class="chip">Lambda</span>
-                <span class="chip">S3</span><span class="chip">Microsserviços</span><span class="chip">Micro front-ends</span>
-                <span class="chip">APIs &amp; proxies</span><span class="chip">Tabelas externas AWS</span><span class="chip">Cloudflare</span>
-              </div>
-            </div>
-
-            <div data-reveal>
-              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
-                <span class="w-2 h-2 rounded-full bg-pulse" aria-hidden="true"></span> Desenvolvimento
-              </h3>
-              <p class="text-sm text-mute mt-2 mb-5">Full stack de verdade — do banco de dados à interface que o cliente usa.</p>
-              <div class="flex flex-wrap gap-2.5">
-                <span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Next.js</span>
-                <span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">PostgreSQL</span>
-                <span class="chip">Oracle</span><span class="chip">Vite</span><span class="chip">Design Systems</span>
-              </div>
-            </div>
-
-            <div data-reveal>
-              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
-                <span class="w-2 h-2 rounded-full bg-iris" aria-hidden="true"></span> DevOps &amp; Automação
-              </h3>
-              <p class="text-sm text-mute mt-2 mb-5">A especialidade da MIAU: processos que passam a rodar sozinhos.</p>
-              <div class="flex flex-wrap gap-2.5">
-                <span class="chip">Automação de sistemas</span><span class="chip">Integração de plataformas</span>
-                <span class="chip">Agendamento</span><span class="chip">Mensageria com IA</span>
-                <span class="chip">Nginx</span><span class="chip">Apache</span><span class="chip">DevOps</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= EXPERIÊNCIA ================= -->
-      <section id="experiencia" class="relative py-28 sm:py-36" aria-labelledby="exp-title">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-          <div class="flex items-baseline gap-4 mb-12" data-reveal>
-            <span class="sec-index">04 / EXPERIÊNCIA</span>
-            <span class="flex-1 h-px bg-black/[0.06]"></span>
-          </div>
-
-          <h2 id="exp-title" data-reveal class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-2xl">
-            Trajetória em <span class="grad-text">capítulos</span>
-          </h2>
-
-          <div class="relative mt-20" id="timeline">
+          <!-- TRAJETÓRIA -->
+          <div class="tab-panel mt-8" role="tabpanel" id="panel-trajetoria" aria-labelledby="tab-trajetoria" hidden>
+            <p class="text-mute max-w-2xl leading-relaxed">Minha trajetória em capítulos, do atual ao primeiro — incluindo as demais passagens registradas no meu currículo e no LinkedIn, das primeiras experiências técnicas à fundação da MIAU.</p>
+          <div class="relative mt-12" id="timeline">
             <div class="tl-line" aria-hidden="true"><div class="tl-progress" id="tl-progress"></div></div>
 
             <!-- MIAU -->
@@ -657,6 +577,119 @@
               <div class="hidden md:block"></div>
             </article>
 
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="hidden md:block"></div>
+              <div>
+                <p class="font-mono text-xs tracking-widest text-pulse">TECNOLOGIA</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Tagee Technology</h3>
+                <p class="text-iris font-semibold mt-1">Empresa de tecnologia</p>
+                <p class="text-mute leading-relaxed mt-4">Uma das empresas de tecnologia por onde passei nesta trajetória — experiência em produtos digitais somada antes da etapa como arquiteta e especialista em IA.</p>
+              </div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="md:text-right">
+                <p class="font-mono text-xs tracking-widest text-pulse">CONTÁBIL · GESTÃO</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Grupo Assessor</h3>
+                <p class="text-iris font-semibold mt-1">Product Owner</p>
+                <p class="text-mute leading-relaxed mt-4">Atuei como Product Owner em soluções de gestão empresarial e contábil. É dessa etapa que vem o olhar de produto que hoje uso ao levantar requisitos e desenhar sistemas como Forward Deployed Engineer.</p>
+              </div>
+              <div class="hidden md:block"></div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="hidden md:block"></div>
+              <div>
+                <p class="font-mono text-xs tracking-widest text-pulse">SAÚDE</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Medplus</h3>
+                <p class="text-iris font-semibold mt-1">Tecnologia para a saúde</p>
+                <p class="text-mute leading-relaxed mt-4">Empresa de tecnologia para a área da saúde — mais um setor cheio de dados e processos críticos na minha trajetória.</p>
+              </div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="md:text-right">
+                <p class="font-mono text-xs tracking-widest text-pulse">EDUCAÇÃO</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Sponte</h3>
+                <p class="text-iris font-semibold mt-1">Tecnologia para educação</p>
+                <p class="text-mute leading-relaxed mt-4">Na Sponte Educação, trabalhei com tecnologia para o setor educacional — um dos segmentos por onde passei construindo software.</p>
+              </div>
+              <div class="hidden md:block"></div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="hidden md:block"></div>
+              <div>
+                <p class="font-mono text-xs tracking-widest text-pulse">PROJETO PRÓPRIO</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Mudateca</h3>
+                <p class="text-iris font-semibold mt-1">Founder &amp; Tech Lead</p>
+                <p class="text-mute leading-relaxed mt-4">Projeto em que atuei como fundadora e líder técnica — uma experiência empreendedora que antecede a MIAU e me ensinou a tocar um produto de ponta a ponta.</p>
+              </div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="md:text-right">
+                <p class="font-mono text-xs tracking-widest text-pulse">SOFTWARE</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Codengage</h3>
+                <p class="text-iris font-semibold mt-1">Engenheira de Software</p>
+                <p class="text-mute leading-relaxed mt-4">Desenvolvimento de software em produtos reais, com Node.js, React e PostgreSQL — foi na Codengage que consolidei a base full stack que uso até hoje, somando também Next.js ao repertório.</p>
+                <div class="mt-5 flex flex-wrap gap-2 md:justify-end">
+                  <span class="chip">Node.js · React</span><span class="chip">PostgreSQL</span><span class="chip">Next.js</span>
+                </div>
+              </div>
+              <div class="hidden md:block"></div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="hidden md:block"></div>
+              <div>
+                <p class="font-mono text-xs tracking-widest text-pulse">PORTAL · BEMOBI</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">7AZ — Bemobi</h3>
+                <p class="text-iris font-semibold mt-1">Portal 7AZ</p>
+                <p class="text-mute leading-relaxed mt-4">Trabalhei no Portal 7AZ, plataforma ligada à Bemobi — experiência em produto digital de grande circulação.</p>
+              </div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="md:text-right">
+                <p class="font-mono text-xs tracking-widest text-pulse">VAREJO INFANTIL</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Dorel Juvenile</h3>
+                <p class="text-iris font-semibold mt-1">Produtos infantis</p>
+                <p class="text-mute leading-relaxed mt-4">Passagem por um grande grupo internacional de produtos infantis — cadeirinhas, carrinhos e segurança para crianças.</p>
+              </div>
+              <div class="hidden md:block"></div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="hidden md:block"></div>
+              <div>
+                <p class="font-mono text-xs tracking-widest text-pulse">2018 — 2019 · PESQUISA E EXTENSÃO</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">UTFPR — Bolsista</h3>
+                <p class="text-iris font-semibold mt-1">Pesquisa e extensão universitária</p>
+                <p class="text-mute leading-relaxed mt-4">Durante a graduação, fui bolsista em projetos de pesquisa e extensão na UTFPR — apresentei trabalhos no Congresso de Ciência e Tecnologia do câmpus e no Seminário de Extensão e Inovação.</p>
+              </div>
+            </article>
+
+            <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20 pb-20" data-tl>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="md:text-right">
+                <p class="font-mono text-xs tracking-widest text-pulse">2014 — 2017 · PRIMEIRO CAPÍTULO</p>
+                <h3 class="display font-bold text-2xl sm:text-3xl mt-3">Master Eletrônica</h3>
+                <p class="text-iris font-semibold mt-1">Área técnica</p>
+                <p class="text-mute leading-relaxed mt-4">Meu primeiro trabalho na área técnica — onde a trajetória em tecnologia começou, anos antes da graduação em Engenharia de Software.</p>
+              </div>
+              <div class="hidden md:block"></div>
+            </article>
+
             <!-- BASE -->
             <article class="tl-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-20" data-tl>
               <span class="tl-dot" aria-hidden="true"></span>
@@ -673,6 +706,64 @@
               </div>
             </article>
           </div>
+          </div>
+
+          <!-- FERRAMENTAS -->
+          <div class="tab-panel mt-8" role="tabpanel" id="panel-ferramentas" aria-labelledby="tab-ferramentas" hidden>
+            <p class="text-mute max-w-2xl leading-relaxed mb-12">As ferramentas com que construo. Da camada de dados à interface: a mesma pessoa que desenha a arquitetura é a que sobe o pipeline de IA e publica o front-end.</p>
+          <div class="grid md:grid-cols-2 gap-x-14 gap-y-12">
+            <div data-reveal>
+              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
+                <span class="w-2 h-2 rounded-full bg-iris" aria-hidden="true"></span> IA &amp; Dados
+              </h3>
+              <p class="text-sm text-mute mt-2 mb-5">O coração do meu trabalho: modelos, recuperação e dados em escala.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">RAG</span>
+                <span class="chip">Amazon Bedrock</span><span class="chip">Qdrant · banco vetorial</span>
+                <span class="chip">Pipelines agênticas</span><span class="chip">NLP</span><span class="chip">Speech-to-Text</span>
+                <span class="chip">Amazon Athena</span><span class="chip">Amazon Redshift</span>
+              </div>
+            </div>
+
+            <div data-reveal>
+              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
+                <span class="w-2 h-2 rounded-full bg-pulse" aria-hidden="true"></span> Arquitetura &amp; Cloud
+              </h3>
+              <p class="text-sm text-mute mt-2 mb-5">Sistemas desenhados para crescer sem virar um monólito de novo.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="chip">AWS</span><span class="chip">ECS</span><span class="chip">Lambda</span>
+                <span class="chip">S3</span><span class="chip">Microsserviços</span><span class="chip">Micro front-ends</span>
+                <span class="chip">APIs &amp; proxies</span><span class="chip">Tabelas externas AWS</span><span class="chip">Cloudflare</span>
+              </div>
+            </div>
+
+            <div data-reveal>
+              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
+                <span class="w-2 h-2 rounded-full bg-pulse" aria-hidden="true"></span> Desenvolvimento
+              </h3>
+              <p class="text-sm text-mute mt-2 mb-5">Full stack de verdade — do banco de dados à interface que o cliente usa.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Next.js</span>
+                <span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">PostgreSQL</span>
+                <span class="chip">Oracle</span><span class="chip">Vite</span><span class="chip">Design Systems</span>
+              </div>
+            </div>
+
+            <div data-reveal>
+              <h3 class="flex items-center gap-3 font-display font-semibold text-lg">
+                <span class="w-2 h-2 rounded-full bg-iris" aria-hidden="true"></span> DevOps &amp; Automação
+              </h3>
+              <p class="text-sm text-mute mt-2 mb-5">A especialidade da MIAU: processos que passam a rodar sozinhos.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="chip">Automação de sistemas</span><span class="chip">Integração de plataformas</span>
+                <span class="chip">Agendamento</span><span class="chip">Mensageria com IA</span>
+                <span class="chip">Nginx</span><span class="chip">Apache</span><span class="chip">DevOps</span>
+              </div>
+            </div>
+          </div>
+          </div>
+
+
         </div>
       </section>
 
@@ -680,7 +771,7 @@
       <section id="catalogo" class="relative py-24 sm:py-32 overflow-hidden" style="background:radial-gradient(900px 500px at 50% 0%,rgba(124,108,255,.12),transparent 60%),#ffffff" aria-labelledby="catalogo-title">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
           <div class="flex items-baseline gap-4 mb-8" data-reveal>
-            <span class="sec-index">05 / CONSTELAÇÃO — ESTUDOS DE PORTFÓLIO · ARRASTE PARA GIRAR</span>
+            <span class="sec-index">03 / CONSTELAÇÃO — ESTUDOS DE PORTFÓLIO · ARRASTE PARA GIRAR</span>
             <span class="flex-1 h-px bg-black/[0.06]"></span>
             <span class="font-mono text-xs text-pulse hidden sm:inline">6 itens · 5 estudos + 1 produto real</span>
           </div>
@@ -787,7 +878,7 @@
             </div>
           </div>
 
-          <p class="text-center text-sm text-mute mt-8" data-reveal>ORBIT, PULSE, ATLAS, FORMA e NEURAL LAB são <span class="text-ink font-medium">estudos criados para este portfólio</span> — conceitos em HTML5 puro, sem framework pesado, com <span class="text-ink font-medium">Three.js, GSAP, Lenis, Swiper, Motion e Tailwind</span>. O <span class="text-ink font-medium">Me Recruta</span> é diferente: é um projeto real — no ar, criado para envio de currículos. A MIAU, minha empresa, está na trajetória acima e também na aba Produtos &amp; empresas.</p>
+          <p class="text-center text-sm text-mute mt-8" data-reveal>ORBIT, PULSE, ATLAS, FORMA e NEURAL LAB são <span class="text-ink font-medium">estudos criados para este portfólio</span> — conceitos em HTML5 puro, sem framework pesado, com <span class="text-ink font-medium">Three.js, GSAP, Lenis, Swiper, Motion e Tailwind</span>. O <span class="text-ink font-medium">Me Recruta</span> é diferente: é um projeto real — no ar, criado para envio de currículos. A MIAU, minha empresa, está na aba Trajetória da seção de carreira, acima, e também na aba Produtos &amp; empresas.</p>
         </div>
       </section>
 
@@ -795,7 +886,7 @@
       <section id="contato" class="relative py-32 sm:py-44 overflow-hidden" aria-labelledby="contato-title">
         <div class="glow-orb w-[520px] h-[520px] left-1/2 -translate-x-1/2 -bottom-64" style="background: rgba(124,108,255,.16);"></div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8 relative text-center">
-          <p data-reveal class="sec-index mb-6">06 / CONTATO</p>
+          <p data-reveal class="sec-index mb-6">04 / CONTATO</p>
           <h2 id="contato-title" data-reveal class="display font-extrabold leading-[1.02] text-4xl sm:text-6xl lg:text-7xl">
             Tem um sistema pra tirar<br class="hidden sm:block" />
             do papel <span class="grad-text">com IA?</span>
@@ -897,6 +988,7 @@
             p.classList.toggle('active',on);
             if(on){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}
           });
+          if (window.ScrollTrigger) { setTimeout(function(){ ScrollTrigger.refresh(); }, 80); }
         }
         document.querySelectorAll('[data-tab]').forEach(function(b){
           b.addEventListener('click',function(){activateTab(b.getAttribute('data-tab'));});
