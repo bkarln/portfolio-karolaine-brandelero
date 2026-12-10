@@ -192,6 +192,9 @@
       .scroll-hint { animation: hint 2.4s ease-in-out infinite; }
       @keyframes hint { 0%,100% { transform: translateY(0); opacity:.55; } 50% { transform: translateY(7px); opacity: 1; } }
 
+      /* ---------- vistas principal / portfólio ---------- */
+      .main-view[hidden], .portfolio-view[hidden] { display: none !important; }
+
       /* ---------- tabs ---------- */
       .tab-btn{border:1px solid var(--line);border-radius:9999px;padding:.7rem 1.15rem;min-height:48px;font-weight:600;font-size:.92rem;color:var(--mute);background:#ffffff;transition:all .3s ease;white-space:nowrap}
       .tab-btn:hover{color:var(--ink);border-color:rgba(124,108,255,.6)}
@@ -199,6 +202,32 @@
       .tab-panel{display:none}
       .tab-panel.active{display:block;animation:tabIn .55s cubic-bezier(.22,1,.36,1)}
       @keyframes tabIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      .tab-panel.active.enter-next{animation:tabInNext .5s cubic-bezier(.22,1,.36,1)}
+      .tab-panel.active.enter-prev{animation:tabInPrev .5s cubic-bezier(.22,1,.36,1)}
+      @keyframes tabInNext{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+      @keyframes tabInPrev{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+      /* ---------- carreira: deslize lateral ---------- */
+      .career-panels{touch-action:pan-y;position:relative}
+      .career-panels .tab-panel.active{will-change:transform}
+      .career-panels.is-dragging .tab-panel.active{animation:none}
+      .career-swipe-hint{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.14em;color:var(--faint)}
+      .career-swipe-hint svg{animation:swipeHint 2.2s ease-in-out infinite}
+      @keyframes swipeHint{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+      .career-nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+      .career-nav-btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:9999px;padding:.65rem 1.05rem;min-height:48px;font-weight:600;font-size:.9rem;color:var(--ink);background:#ffffff;transition:all .3s ease;max-width:44%}
+      .career-nav-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .career-nav-btn:hover:not(:disabled){border-color:rgba(124,108,255,.6);background:rgba(124,108,255,.06)}
+      .career-nav-btn:disabled{opacity:0;pointer-events:none}
+      .career-dots{display:flex;align-items:center;gap:2px}
+      .career-dot{width:44px;height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer}
+      .career-dot i{width:8px;height:8px;border-radius:999px;background:rgba(23,23,43,.22);transition:all .3s;display:block}
+      .career-dot[aria-current="true"] i{width:26px;background:var(--iris)}
+      @media (max-width:640px){
+        .career-nav{flex-wrap:wrap;row-gap:.25rem}
+        .career-dots{order:-1;width:100%;justify-content:center}
+        .career-dot{width:38px}
+        .career-nav-btn{max-width:48%;min-width:0}
+      }
       /* ---------- education ---------- */
       .edu-card{border-radius:24px;overflow:hidden;border:1px solid rgba(23,23,43,.10);background:#ffffff;position:relative;box-shadow:0 16px 40px rgba(23,23,43,.07)}
       .edu-card img{width:100%;height:210px;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
@@ -214,6 +243,7 @@
       @media (prefers-reduced-motion: reduce) {
         .marquee-track, .grain::after, .tick, .scroll-hint { animation: none !important; }
         .tab-panel.active{animation:none}
+        .career-swipe-hint svg{animation:none}
       }
     </style>
   </head>
@@ -230,9 +260,9 @@
             Karolaine Brandelero
           </a>
           <ul class="hidden md:flex items-center gap-8 font-mono text-[13px] text-mute">
-            <li><a class="nav-link hover:text-ink transition-colors" data-scroll href="#catalogo">portfólio</a></li>
             <li><a class="nav-link hover:text-ink transition-colors" data-scroll href="#carreira">carreira</a></li>
             <li><a class="nav-link hover:text-ink transition-colors" data-scroll href="#contato">contato</a></li>
+            <li><a class="nav-link hover:text-ink transition-colors" data-view-link="portfolio" href="#catalogo">estudos e portfólio</a></li>
           </ul>
           <a href="https://wa.me/5511969056464" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2 rounded-full px-5 min-h-[44px] font-semibold text-sm" aria-label="Falar com Karolaine Brandelero no WhatsApp">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
@@ -244,7 +274,7 @@
 
     <main id="top">
       <!-- ================= HERO ================= -->
-      <section class="relative min-h-[100svh] flex flex-col justify-center overflow-hidden" aria-label="Apresentação">
+      <section class="main-view relative min-h-[100svh] flex flex-col justify-center overflow-hidden" aria-label="Apresentação">
         <canvas id="neural" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
         <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 90% 60% at 50% 42%, transparent 40%, rgba(255,255,255,.80) 100%);"></div>
         <div class="glow-orb glow-orb-lg w-[460px] h-[460px] -top-32 -left-32" style="background: rgba(124,108,255,.34);"></div>
@@ -274,8 +304,8 @@
           </p>
 
           <div data-hero class="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#catalogo" data-scroll class="btn-primary rounded-full px-7 min-h-[52px] inline-flex items-center gap-2 font-semibold text-[15px]">
-              Ver estudos de portfólio
+            <a href="#catalogo" data-view-link="portfolio" class="btn-primary rounded-full px-7 min-h-[52px] inline-flex items-center gap-2 font-semibold text-[15px]">
+              Ver estudos e portfólio
             </a>
             <a href="#carreira" data-tablink="trajetoria" class="btn-ghost rounded-full px-7 min-h-[52px] inline-flex items-center font-semibold text-[15px]">Ver trajetória profissional</a>
           </div>
@@ -303,7 +333,7 @@
       </section>
 
       <!-- ================= MARQUEE ================= -->
-      <div class="marquee border-y border-black/[0.06] py-5 overflow-hidden bg-panel/60" aria-hidden="true">
+      <div class="main-view marquee border-y border-black/[0.06] py-5 overflow-hidden bg-panel/60" aria-hidden="true">
         <div class="marquee-track font-display font-semibold text-lg sm:text-xl text-faint">
           <div class="flex items-center gap-10 pr-10" id="marquee-a"></div>
           <div class="flex items-center gap-10 pr-10" id="marquee-b"></div>
@@ -311,7 +341,7 @@
       </div>
 
       <!-- ================= SOBRE ================= -->
-      <section id="sobre" class="relative py-28 sm:py-36" aria-labelledby="sobre-title">
+      <section id="sobre" class="main-view relative py-28 sm:py-36" aria-labelledby="sobre-title">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
           <div class="flex items-baseline gap-4 mb-12" data-reveal>
             <span class="sec-index">01 / SOBRE</span>
@@ -398,14 +428,14 @@
       </section>
 
       <!-- ================= CARREIRA EM ABAS ================= -->
-      <section id="carreira" class="relative py-28 sm:py-32 border-t border-black/[0.06]" aria-labelledby="carreira-title">
+      <section id="carreira" class="main-view relative py-28 sm:py-32 border-t border-black/[0.06]" aria-labelledby="carreira-title">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
           <div class="flex items-baseline gap-4 mb-10" data-reveal>
             <span class="sec-index">02 / CARREIRA</span>
             <span class="flex-1 h-px bg-black/[0.06]"></span>
           </div>
           <h2 id="carreira-title" data-reveal class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-3xl">Trajetória profissional, <span class="grad-text">formação e competências</span></h2>
-          <p data-reveal class="mt-4 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">Navegue pelas abas para consultar produtos e empresas, formação acadêmica, trajetória profissional, stack tecnológica e certificações.</p>
+          <p data-reveal class="mt-4 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">Navegue pelas abas para consultar produtos e empresas, formação acadêmica, trajetória profissional, stack tecnológica e certificações. No celular, deslize para o lado sobre o conteúdo para trocar de aba, sem precisar voltar ao topo.</p>
 
           <div class="flex gap-3 mt-10 overflow-x-auto pb-2 -mx-5 px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Abas da carreira" data-reveal>
             <button class="tab-btn" role="tab" id="tab-produtos" aria-selected="true" aria-controls="panel-produtos" data-tab="produtos">Produtos &amp; empresas</button>
@@ -415,6 +445,12 @@
             <button class="tab-btn" role="tab" id="tab-certificacoes" aria-selected="false" aria-controls="panel-certificacoes" data-tab="certificacoes">Certificações · 21</button>
           </div>
 
+          <p class="career-swipe-hint sm:hidden mt-6" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+            DESLIZE PARA O LADO PARA TROCAR DE ABA
+          </p>
+
+          <div id="careerPanels" class="career-panels">
           <!-- FORMAÇÃO -->
           <div class="tab-panel mt-8" role="tabpanel" id="panel-formacao" aria-labelledby="tab-formacao" hidden>
             <div class="grid sm:grid-cols-2 gap-6">
@@ -776,16 +812,36 @@
             </div>
           </div>
           </div>
+          </div><!-- /careerPanels -->
 
+          <!-- Navegação entre abas sem voltar ao topo -->
+          <nav class="career-nav" aria-label="Navegar entre as abas da carreira">
+            <button type="button" class="career-nav-btn" id="careerPrev" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span id="careerPrevLabel">Anterior</span>
+            </button>
+            <div class="career-dots" id="careerDots" role="tablist" aria-label="Escolher aba da carreira"></div>
+            <button type="button" class="career-nav-btn" id="careerNext">
+              <span id="careerNextLabel">Próxima</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
 
         </div>
       </section>
 
-      <!-- ================= CATÁLOGO 3D ================= -->
-      <section id="catalogo" class="relative py-24 sm:py-32 overflow-hidden" style="background:radial-gradient(900px 500px at 50% 0%,rgba(124,108,255,.12),transparent 60%),#ffffff" aria-labelledby="catalogo-title">
+      <!-- ================= ESTUDOS E PORTFÓLIO (vista própria) ================= -->
+      <div id="view-portfolio" class="portfolio-view" hidden>
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28">
+          <a href="#top" data-view-link="main" id="portfolioBackTop" class="btn-ghost rounded-full px-5 min-h-[48px] inline-flex items-center gap-2 font-semibold text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Voltar à página principal
+          </a>
+        </div>
+      <section id="catalogo" class="relative py-14 sm:py-20 overflow-hidden" style="background:radial-gradient(900px 500px at 50% 0%,rgba(124,108,255,.12),transparent 60%),#ffffff" aria-labelledby="catalogo-title">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
-          <div class="flex items-baseline gap-4 mb-8" data-reveal>
-            <span class="sec-index">03 / PORTFÓLIO — ESTUDOS E PRODUTO EM PRODUÇÃO</span>
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="sec-index">PORTFÓLIO — ESTUDOS E PRODUTO EM PRODUÇÃO</span>
             <span class="flex-1 h-px bg-black/[0.06]"></span>
             <span class="font-mono text-xs text-pulse hidden sm:inline">6 itens · 5 estudos + 1 produto real</span>
           </div>
@@ -896,11 +952,44 @@
         </div>
       </section>
 
+      <!-- GitHub e Behance -->
+      <section class="relative pb-24 sm:pb-32" aria-labelledby="perfis-title">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="sec-index">CÓDIGO E PORTFÓLIO VISUAL</span>
+            <span class="flex-1 h-px bg-black/[0.06]"></span>
+          </div>
+          <h2 id="perfis-title" class="display font-bold text-3xl sm:text-5xl leading-[1.12] max-w-3xl">GitHub e <span class="grad-text">Behance</span></h2>
+          <p class="mt-4 text-mute text-base sm:text-lg max-w-2xl leading-relaxed">O código dos projetos e dos estudos está no GitHub, e o portfólio visual está no Behance — os dois perfis oficiais de Karolaine Brandelero.</p>
+          <div class="grid sm:grid-cols-2 gap-4 mt-10">
+            <a class="prod-card" href="https://github.com/bkarln" target="_blank" rel="noopener" style="min-height:190px">
+              <span class="font-mono text-[11px] tracking-widest text-pulse">CÓDIGO · REPOSITÓRIOS</span>
+              <strong class="display text-2xl sm:text-3xl">GitHub</strong>
+              <span class="text-sm sm:text-[15px] text-mute leading-relaxed">Repositórios, código-fonte e projetos de Karolaine Brandelero — incluindo os estudos deste portfólio e os produtos em produção.</span>
+              <span class="font-mono text-sm text-pulse mt-auto">github.com/bkarln ↗</span>
+            </a>
+            <a class="prod-card" href="https://www.behance.net/karolbrandelero" target="_blank" rel="noopener" style="min-height:190px">
+              <span class="font-mono text-[11px] tracking-widest text-pulse">PORTFÓLIO VISUAL · DESIGN</span>
+              <strong class="display text-2xl sm:text-3xl">Behance</strong>
+              <span class="text-sm sm:text-[15px] text-mute leading-relaxed">Portfólio visual de Karolaine Brandelero no Behance, com projetos e estudos apresentados em formato visual.</span>
+              <span class="font-mono text-sm text-pulse mt-auto">behance.net/karolbrandelero ↗</span>
+            </a>
+          </div>
+          <div class="mt-12">
+            <a href="#top" data-view-link="main" class="btn-ghost rounded-full px-6 min-h-[52px] inline-flex items-center gap-2 font-semibold text-[15px]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              Voltar à página principal
+            </a>
+          </div>
+        </div>
+      </section>
+      </div><!-- /view-portfolio -->
+
       <!-- ================= CONTATO ================= -->
-      <section id="contato" class="relative py-32 sm:py-44 overflow-hidden" aria-labelledby="contato-title">
+      <section id="contato" class="main-view relative py-32 sm:py-44 overflow-hidden" aria-labelledby="contato-title">
         <div class="glow-orb w-[520px] h-[520px] left-1/2 -translate-x-1/2 -bottom-64" style="background: rgba(124,108,255,.16);"></div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8 relative text-center">
-          <p data-reveal class="sec-index mb-6">04 / CONTATO</p>
+          <p data-reveal class="sec-index mb-6">03 / CONTATO</p>
           <h2 id="contato-title" data-reveal class="display font-extrabold leading-[1.02] text-4xl sm:text-6xl lg:text-7xl">
             Procurando uma Engenheira<br class="hidden sm:block" />
             de Software <span class="grad-text">para o seu time?</span>
@@ -991,21 +1080,145 @@
             return '<article class="cert-card"><p class="font-mono text-[11px] tracking-widest text-faint">'+String(i+1).padStart(2,'0')+' · '+c[2]+'</p><h3 class="font-semibold leading-snug mt-2">'+c[0]+'</h3><p class="text-sm text-mute mt-1">'+c[1]+'</p>'+code+link+'</article>';
           }).join('');
         }
-        function activateTab(name){
+        var TAB_ORDER=['produtos','formacao','trajetoria','ferramentas','certificacoes'];
+        var TAB_LABELS={produtos:'Produtos & empresas',formacao:'Formação',trajetoria:'Trajetória',ferramentas:'Ferramentas',certificacoes:'Certificações'};
+        var currentTab='produtos';
+        var careerDotsWrap=document.getElementById('careerDots');
+        var careerPrevBtn=document.getElementById('careerPrev');
+        var careerNextBtn=document.getElementById('careerNext');
+        if(careerDotsWrap){
+          TAB_ORDER.forEach(function(name){
+            var d=document.createElement('button');
+            d.type='button'; d.className='career-dot'; d.setAttribute('role','tab');
+            d.setAttribute('aria-label','Ir para '+TAB_LABELS[name]);
+            d.innerHTML='<i></i>';
+            d.addEventListener('click',function(){
+              var dir=TAB_ORDER.indexOf(name)>TAB_ORDER.indexOf(currentTab)?1:-1;
+              activateTab(name,dir);
+            });
+            careerDotsWrap.appendChild(d);
+          });
+        }
+        function syncCareerNav(){
+          var idx=TAB_ORDER.indexOf(currentTab);
+          if(careerDotsWrap){
+            Array.prototype.forEach.call(careerDotsWrap.children,function(d,i){
+              if(i===idx){d.setAttribute('aria-current','true');}else{d.removeAttribute('aria-current');}
+            });
+          }
+          if(careerPrevBtn){
+            careerPrevBtn.disabled=idx<=0;
+            var pl=document.getElementById('careerPrevLabel');
+            if(pl) pl.textContent=idx>0?TAB_LABELS[TAB_ORDER[idx-1]]:'Anterior';
+          }
+          if(careerNextBtn){
+            careerNextBtn.disabled=idx>=TAB_ORDER.length-1;
+            var nl=document.getElementById('careerNextLabel');
+            if(nl) nl.textContent=idx<TAB_ORDER.length-1?TAB_LABELS[TAB_ORDER[idx+1]]:'Próxima';
+          }
+        }
+        function scrollPanelsToTop(){
+          var firstTab=document.querySelector('[data-tab]');
+          var list=firstTab?firstTab.parentElement:null;
+          if(!list) return;
+          var rect=list.getBoundingClientRect();
+          if(rect.top>=76) return; /* o início das abas já está visível no topo */
+          var y=rect.top+window.pageYOffset-76;
+          if(lenis) lenis.scrollTo(y,{duration:reduceMotion?0:0.9});
+          else window.scrollTo({top:y,behavior:reduceMotion?'auto':'smooth'});
+        }
+        function activateTab(name,dir){
+          if(TAB_ORDER.indexOf(name)===-1) return;
+          var changed=name!==currentTab;
+          currentTab=name;
           document.querySelectorAll('[data-tab]').forEach(function(b){
             var on=b.getAttribute('data-tab')===name;
             b.setAttribute('aria-selected', on?'true':'false');
+            if(on){
+              var list=b.parentElement;
+              if(list&&list.scrollWidth>list.clientWidth){
+                list.scrollTo({left:b.offsetLeft-list.clientWidth/2+b.clientWidth/2,behavior:reduceMotion?'auto':'smooth'});
+              }
+            }
           });
           document.querySelectorAll('.tab-panel').forEach(function(p){
             var on=p.id==='panel-'+name;
             p.classList.toggle('active',on);
-            if(on){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}
+            p.classList.remove('enter-next','enter-prev');
+            if(on){
+              p.removeAttribute('hidden');
+              p.style.transform=''; p.style.opacity='';
+              if(dir===1) p.classList.add('enter-next');
+              else if(dir===-1) p.classList.add('enter-prev');
+            }else{p.setAttribute('hidden','');}
           });
+          syncCareerNav();
+          if (changed) scrollPanelsToTop();
           if (window.ScrollTrigger) { setTimeout(function(){ ScrollTrigger.refresh(); }, 80); }
         }
+        function stepTab(dir){
+          var idx=TAB_ORDER.indexOf(currentTab)+dir;
+          if(idx<0||idx>=TAB_ORDER.length) return false;
+          activateTab(TAB_ORDER[idx],dir);
+          return true;
+        }
         document.querySelectorAll('[data-tab]').forEach(function(b){
-          b.addEventListener('click',function(){activateTab(b.getAttribute('data-tab'));});
+          b.addEventListener('click',function(){
+            var name=b.getAttribute('data-tab');
+            var dir=TAB_ORDER.indexOf(name)>TAB_ORDER.indexOf(currentTab)?1:-1;
+            activateTab(name,dir);
+          });
         });
+        if(careerPrevBtn) careerPrevBtn.addEventListener('click',function(){stepTab(-1);});
+        if(careerNextBtn) careerNextBtn.addEventListener('click',function(){stepTab(1);});
+        syncCareerNav();
+
+        /* ---------- carreira: deslize lateral entre abas ---------- */
+        (function initCareerSwipe(){
+          var wrap=document.getElementById('careerPanels');
+          if(!wrap) return;
+          var startX=null,startY=null,dx=0,dy=0,locked=null,suppressClick=false;
+          function activePanel(){return wrap.querySelector('.tab-panel.active');}
+          wrap.addEventListener('pointerdown',function(e){
+            if(e.pointerType==='mouse'&&e.button!==0) return;
+            startX=e.clientX; startY=e.clientY; dx=0; dy=0; locked=null;
+          },{passive:true});
+          wrap.addEventListener('pointermove',function(e){
+            if(startX===null) return;
+            dx=e.clientX-startX; dy=e.clientY-startY;
+            if(!locked){
+              if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4) locked='h';
+              else if(Math.abs(dy)>12) locked='v';
+            }
+            if(locked==='h'&&!reduceMotion){
+              var idx=TAB_ORDER.indexOf(currentTab);
+              var atEdge=(dx>0&&idx===0)||(dx<0&&idx===TAB_ORDER.length-1);
+              var panel=activePanel();
+              if(panel){
+                wrap.classList.add('is-dragging');
+                panel.style.transform='translateX('+(dx*(atEdge?0.12:0.32))+'px)';
+                panel.style.opacity=String(1-Math.min(Math.abs(dx)/900,0.25));
+              }
+            }
+          },{passive:true});
+          function endSwipe(){
+            if(startX===null) return;
+            var panel=activePanel();
+            if(panel){panel.style.transform='';panel.style.opacity='';}
+            wrap.classList.remove('is-dragging');
+            if(locked==='h'&&Math.abs(dx)>55){
+              suppressClick=true;
+              setTimeout(function(){suppressClick=false;},350);
+              stepTab(dx<0?1:-1);
+            }
+            startX=null; startY=null; dx=0; dy=0; locked=null;
+          }
+          wrap.addEventListener('pointerup',endSwipe);
+          wrap.addEventListener('pointercancel',endSwipe);
+          wrap.addEventListener('click',function(e){
+            if(suppressClick){e.preventDefault();e.stopPropagation();}
+          },true);
+        })();
         document.querySelectorAll('[data-tablink]').forEach(function(a){
           a.addEventListener('click',function(e){
             e.preventDefault(); activateTab(a.getAttribute('data-tablink'));
@@ -1019,6 +1232,43 @@
         if (!reduceMotion && typeof Lenis !== 'undefined') {
           lenis = new Lenis({ duration: 1.15, smoothWheel: true });
         }
+
+        /* ---------- vistas: página principal x estudos e portfólio ---------- */
+        var portfolioView = document.getElementById('view-portfolio');
+        var mainViews = document.querySelectorAll('.main-view');
+        function showPortfolio() {
+          if (!portfolioView) return;
+          mainViews.forEach(function (el) { el.setAttribute('hidden', ''); });
+          portfolioView.removeAttribute('hidden');
+          window.scrollTo(0, 0);
+          if (lenis) lenis.scrollTo(0, { immediate: true });
+          if (window.ScrollTrigger) { setTimeout(function () { ScrollTrigger.refresh(); }, 80); }
+          var back = document.getElementById('portfolioBackTop');
+          if (back) { try { back.focus({ preventScroll: true }); } catch (err) {} }
+        }
+        function showMain() {
+          if (portfolioView) portfolioView.setAttribute('hidden', '');
+          mainViews.forEach(function (el) { el.removeAttribute('hidden'); });
+          if (window.ScrollTrigger) { setTimeout(function () { ScrollTrigger.refresh(); }, 80); }
+        }
+        document.querySelectorAll('[data-view-link="portfolio"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            showPortfolio();
+            if (window.history && history.replaceState) history.replaceState(null, '', '#catalogo');
+          });
+        });
+        document.querySelectorAll('[data-view-link="main"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            showMain();
+            window.scrollTo(0, 0);
+            if (lenis) lenis.scrollTo(0, { immediate: true });
+            if (window.history && history.replaceState) history.replaceState(null, '', '#top');
+          });
+        });
+        if (window.location && window.location.hash === '#catalogo') { showPortfolio(); }
+
         document.querySelectorAll('[data-scroll]').forEach(function (a) {
           a.addEventListener('click', function (e) {
             var id = a.getAttribute('href');
@@ -1026,6 +1276,15 @@
               var target = document.querySelector(id === '#top' ? 'body' : id);
               if (target) {
                 e.preventDefault();
+                if (portfolioView && !portfolioView.hasAttribute('hidden')) {
+                  showMain();
+                  setTimeout(function () {
+                    if (lenis) lenis.scrollTo(id === '#top' ? 0 : target, { offset: id === '#top' ? 0 : -70 });
+                    else if (id !== '#top') target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+                    else window.scrollTo(0, 0);
+                  }, 60);
+                  return;
+                }
                 if (lenis) lenis.scrollTo(id === '#top' ? 0 : target, { offset: id === '#top' ? 0 : -70 });
                 else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
               }
